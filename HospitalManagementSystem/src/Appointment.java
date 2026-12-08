@@ -6,7 +6,7 @@ public class Appointment {
     private LocalDate date;
     private boolean isCompleted;
 
-    private Appointment(Patient patient, Doctor doctor, LocalDate date) {
+    public Appointment(Patient patient, Doctor doctor, LocalDate date) {
         this.patient = patient;
         this.doctor = doctor;
         this.date = date;

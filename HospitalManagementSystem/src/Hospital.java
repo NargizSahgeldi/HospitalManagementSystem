@@ -1,5 +1,6 @@
 import javax.print.Doc;
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.Locale;
 import java.util.Scanner;
 
@@ -120,6 +121,7 @@ public class Hospital {
 
         for (int i = 0; i < doctors.length; i++) {
             if (specialization.equals(doctors[i].getSpecialization())) {
+                foundDoctorBySpecialization = true;
                 System.out.println(doctors[i] + " ");
             }
         }
@@ -127,7 +129,6 @@ public class Hospital {
             System.out.println("Doctor in this specialization couldn't find");
         }
     }
-
 
     public void makeAnAppointment(Scanner sc) {
         System.out.println("Please input the date for your appointment:");
@@ -138,24 +139,69 @@ public class Hospital {
         System.out.println("Please input doctor's ID you want to take an appointment:");
         String doctorID = sc.nextLine();
 
+        boolean doctorFound = false;
+        Doctor doctor = null;
         for (int i = 0; i < doctors.length; i++) {
-            if (doctorID.equals(doctors[i].getID())){
-                Doctor doctor = doctors[i];
+            if (doctorID.equals(doctors[i].getID())) {
+                doctorFound = true;
+                doctor = doctors[i];
                 System.out.println("Doctor with this ID is: " + doctor);
             }
         }
-        System.out.println("Doctor with this ID couldn't find");;
+        if (!doctorFound) {
+            System.out.println("Doctor with this ID couldn't find");
+            return;
+        }
+
+        System.out.println("Please input patient's ID you want to make an appointment:");
+        String patientID = sc.nextLine();
+
+        boolean patientFound = false;
+        Patient patient = null;
+        for (int i = 0; i < patients.length; i++) {
+            if (patientID.equals(patients[i].getID())) {
+                patientFound = true;
+                patient = patients[i];
+                System.out.println("Patient with this ID is: " + patient);
+            }
+        }
+        if (!patientFound) {
+            System.out.println("Patient with this ID couldn't find");
+            return;
+        }
+
+        boolean isAvailable = checkDoctorAvailability(doctor, date);
+
+        if (isAvailable) {
+            Appointment appointment = new Appointment(patient, doctor, date);
+            addAppointment(appointment);
+            System.out.println("Appointment created");
+        } else {
+            System.out.println("This doctor has an appointment on this date");
+        }
     }
 
-    public boolean checkDoctorAvailability(Doctor doctor, LocalDate date){
-
-
+    public boolean checkDoctorAvailability(Doctor doctor, LocalDate date) {
+        for (int i = 0; i < appointments.length; i++) {
+            if (appointments[i].getDoctor().getID().equals(doctor.getID()) && appointments[i].getDate().equals(date)) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    public Appointment addAppointment(Scanner sc){
+    public void addAppointment(Appointment appointment) {
+        Appointment[] newAppointments = Arrays.copyOf(appointments, appointments.length + 1);
 
+        newAppointments[newAppointments.length - 1] = appointment;
+        this.appointments = newAppointments;
     }
 
 }
+
+
+
+
+
 
 
