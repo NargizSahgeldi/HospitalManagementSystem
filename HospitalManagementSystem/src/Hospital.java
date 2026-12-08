@@ -1,4 +1,6 @@
 import javax.print.Doc;
+import java.time.LocalDate;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class Hospital {
@@ -126,9 +128,34 @@ public class Hospital {
         }
     }
 
-    public void makeAnAppointment() {
+
+    public void makeAnAppointment(Scanner sc) {
+        System.out.println("Please input the date for your appointment:");
+        String appointmentDate = sc.nextLine();
+
+        LocalDate date = LocalDate.parse(appointmentDate);
+
+        System.out.println("Please input doctor's ID you want to take an appointment:");
+        String doctorID = sc.nextLine();
+
+        for (int i = 0; i < doctors.length; i++) {
+            if (doctorID.equals(doctors[i].getID())){
+                Doctor doctor = doctors[i];
+                System.out.println("Doctor with this ID is: " + doctor);
+            }
+        }
+        System.out.println("Doctor with this ID couldn't find");;
+    }
+
+    public boolean checkDoctorAvailability(Doctor doctor, LocalDate date){
+
 
     }
+
+    public Appointment addAppointment(Scanner sc){
+
+    }
+
 }
 
 
