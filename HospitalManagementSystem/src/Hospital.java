@@ -1,5 +1,6 @@
 import javax.print.Doc;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.Scanner;
@@ -11,7 +12,7 @@ public class Hospital {
 
     public Patient patientRegistration(Scanner sc) {
         System.out.println("Please input patient's name:");
-        String patientName = sc.nextLine();
+        String patientName = sc.nextLine().toUpperCase();
 
         System.out.println("Please input patient's age:");
         int patientAge = sc.nextInt();
@@ -21,7 +22,7 @@ public class Hospital {
         String patientID = sc.nextLine();
 
         System.out.println("Please input patient's diagnosis:");
-        String diagnosis = sc.nextLine();
+        String diagnosis = sc.nextLine().toUpperCase();
 
         Patient patient = new Patient(patientName, patientAge, patientID, diagnosis);
         return patient;
@@ -41,8 +42,8 @@ public class Hospital {
         for (int i = patients.length; i < newPatients.length; i++) {
             newPatients[i] = patientRegistration(sc);
 
-            System.out.println("Patient: " + newPatients[i].getName() + " with ID number: " + newPatients[i].getID() +
-                    " successfully added");
+            System.out.println("Patient: " + newPatients[i].getName() + " with a " + newPatients[i].getDiagnosis() +
+                    " diagnosis successfully added");
 
         }
         this.patients = newPatients;
@@ -65,7 +66,7 @@ public class Hospital {
 
     public Doctor doctorRegistration(Scanner sc) {
         System.out.println("Please input doctor's name:");
-        String doctorName = sc.nextLine();
+        String doctorName = sc.nextLine().toUpperCase();
 
         System.out.println("Please input doctor's age:");
         int doctorAge = sc.nextInt();
@@ -75,7 +76,7 @@ public class Hospital {
         String doctorID = sc.nextLine();
 
         System.out.println("Please input doctor's specialization:");
-        String specialization = sc.nextLine();
+        String specialization = sc.nextLine().toUpperCase();
 
         Doctor doctor = new Doctor(doctorName, doctorAge, doctorID, specialization);
         return doctor;
@@ -94,6 +95,9 @@ public class Hospital {
 
         for (int i = doctors.length; i < newDoctors.length; i++) {
             newDoctors[i] = doctorRegistration(sc);
+            System.out.println("Doctor: " + newDoctors[i].getName() + " with specialization in: " + newDoctors[i].getSpecialization() +
+                    " successfully added");
+
         }
         this.doctors = newDoctors;
     }
@@ -131,19 +135,20 @@ public class Hospital {
     }
 
     public void makeAnAppointment(Scanner sc) {
-        System.out.println("Please input the date for your appointment:");
+        System.out.println("Please input the date for your appointment(dd-MM-yyyy):");
         String appointmentDate = sc.nextLine();
 
-        LocalDate date = LocalDate.parse(appointmentDate);
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        LocalDate date = LocalDate.parse(appointmentDate,formatter);
 
         Doctor doctor = foundDoctorByID(sc);
-        if(doctor == null){
+        if (doctor == null) {
             System.out.println("Doctor with this ID couldn't find");
             return;
         }
 
         Patient patient = foundPatientByID(sc);
-        if (patient == null){
+        if (patient == null) {
             System.out.println("Patient with this ID couldn't find");
             return;
         }
@@ -153,7 +158,11 @@ public class Hospital {
         if (isAvailable) {
             Appointment appointment = new Appointment(patient, doctor, date);
             addAppointment(appointment);
-            System.out.println("Appointment created");
+            System.out.println("Dear " + patient.getName()+ " your appointment successfully created. \n" +
+                    "Your appointment date: " + appointment.getDate() + "\n" +
+                    "Your appointment is with doctor: " + doctor.getName()
+            );
+
         } else {
             System.out.println("This doctor has an appointment on this date");
         }
@@ -173,6 +182,12 @@ public class Hospital {
 
         newAppointments[newAppointments.length - 1] = appointment;
         this.appointments = newAppointments;
+    }
+
+    public void displayAllAppointments() {
+        for (int i = 0; i < appointments.length; i++) {
+            System.out.println("All appointments are: " + appointments[i] + " ");
+        }
     }
 
 }
