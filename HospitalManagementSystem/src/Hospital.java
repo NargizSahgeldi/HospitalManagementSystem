@@ -136,36 +136,14 @@ public class Hospital {
 
         LocalDate date = LocalDate.parse(appointmentDate);
 
-        System.out.println("Please input doctor's ID you want to take an appointment:");
-        String doctorID = sc.nextLine();
-
-        boolean doctorFound = false;
-        Doctor doctor = null;
-        for (int i = 0; i < doctors.length; i++) {
-            if (doctorID.equals(doctors[i].getID())) {
-                doctorFound = true;
-                doctor = doctors[i];
-                System.out.println("Doctor with this ID is: " + doctor);
-            }
-        }
-        if (!doctorFound) {
+        Doctor doctor = foundDoctorByID(sc);
+        if(doctor == null){
             System.out.println("Doctor with this ID couldn't find");
             return;
         }
 
-        System.out.println("Please input patient's ID you want to make an appointment:");
-        String patientID = sc.nextLine();
-
-        boolean patientFound = false;
-        Patient patient = null;
-        for (int i = 0; i < patients.length; i++) {
-            if (patientID.equals(patients[i].getID())) {
-                patientFound = true;
-                patient = patients[i];
-                System.out.println("Patient with this ID is: " + patient);
-            }
-        }
-        if (!patientFound) {
+        Patient patient = foundPatientByID(sc);
+        if (patient == null){
             System.out.println("Patient with this ID couldn't find");
             return;
         }
